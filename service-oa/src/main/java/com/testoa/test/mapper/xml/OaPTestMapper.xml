@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.testoa.test.mapper.OaTestMapper">
+    <select id="selectPage" resultType="com.testoa.vo.test.TestVo">
+        select
+        a.id,a.test_key as process_code,a.user_id,a.test_template_id as process_template_id,a.test_type_id as process_typle_id,a.test_title as title,a.test_description as description,a.form_Json as form_values,a.test_instance_id as process_instance_id,a.test_status as status,a.create_time,a.update_time,
+        b.test_template_name as processTemplateName,
+        c.test_type_name as processTypeName,
+        d.name
+        from oa_test a
+        left join oa_test_template b on b.id = a.test_template_id
+        left join oa_test_type c on c.id = a.test_type_id
+        left join sys_user d on d.id = a.user_id
+        <where>
+            <if test="vo.keyword != null and vo.keyword != ''">
+                and (a.test_key like CONCAT('%',#{vo.keyword},'%') or  a.test_title like CONCAT('%',#{vo.keyword},'%') or d.user_phone like CONCAT('%',#{vo.keyword},'%') or d.user_name like CONCAT('%',#{vo.keyword},'%'))
+            </if>
+            <if test="vo.userId != null and vo.userId != ''">
+                and a.user_id = #{vo.userId}
+            </if>
+            <if test="vo.status != null and vo.status != ''">
+                and a.test_status = #{vo.status}
+            </if>
+            <if test="vo.createTimeBegin != null and vo.createTimeBegin != ''">
+                and a.create_time >= #{vo.createTimeBegin}
+            </if>
+            <if test="vo.createTimeEnd != null and vo.createTimeEnd != ''">
+                and a.create_time &lt;= #{vo.createTimeEnd}
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

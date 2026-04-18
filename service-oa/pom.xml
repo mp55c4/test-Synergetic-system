@@ -3,8 +3,8 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <parent>
-        <artifactId>guigu-oa-parent</artifactId>
-        <groupId>com.atguigu</groupId>
+        <artifactId>test-oa-parent</artifactId>
+        <groupId>com.testoa</groupId>
         <version>1.0-SNAPSHOT</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
@@ -25,12 +25,12 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>com.atguigu</groupId>
+            <groupId>com.testoa</groupId>
             <artifactId>model</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.atguigu</groupId>
+            <groupId>com.testoa</groupId>
             <artifactId>service-util</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
@@ -66,7 +66,7 @@
             <version>2.9.1</version>
         </dependency>
         <dependency>
-            <groupId>com.atguigu</groupId>
+            <groupId>com.testoa</groupId>
             <artifactId>spring-security</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
